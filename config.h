@@ -5,7 +5,7 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "IosevkaTerm Nerd Font:pixelsize=20:antialias=true:autohint=true";
+static char *font = "IosevkaTerm Nerd Font:pixelsize=20:style:Medium:antialias=true:autohint=true";
 static int borderpx = 2;
 
 /* How to align the content in the window when the size of the terminal
@@ -87,11 +87,11 @@ static unsigned int cursorthickness = 2;
  *    Bold affects lines thickness if boxdraw_bold is not 0. Italic is ignored.
  * 0: disable (render all U25XX glyphs normally from the font).
  */
-const int boxdraw = 0;
-const int boxdraw_bold = 0;
+const int boxdraw = 1;
+const int boxdraw_bold = 1;
 
 /* braille (U28XX):  1: render as adjacent "pixels",  0: use font */
-const int boxdraw_braille = 0;
+const int boxdraw_braille = 1;
 
 /*
  * bell volume. It must be a value between -100 and 100. Use 0 for disabling
@@ -127,39 +127,39 @@ unsigned int tabspaces = 8;
 char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 
 /* bg opacity */
-float alpha = 0.97;
+float alpha = 1;
 
 /* Terminal colors (16 first used in escape sequence) */
+/* Gruvbox Material Dark */
 static const char *colorname[] = {
 	/* 8 normal colors */
-	"black",
-	"red3",
-	"green3",
-	"yellow3",
-	"blue2",
-	"magenta3",
-	"cyan3",
-	"gray90",
+	"#665c54", /* black   */
+	"#ea6962", /* red     */
+	"#a9b665", /* green   */
+	"#d8a657", /* yellow  */
+	"#7daea3", /* blue    */
+	"#d3869b", /* magenta */
+	"#89b482", /* cyan    */
+	"#d4be98", /* white   */
 
 	/* 8 bright colors */
-	"gray50",
-	"red",
-	"green",
-	"yellow",
-	"#5c5cff",
-	"magenta",
-	"cyan",
-	"white",
+	"#928374", /* bright black   */
+	"#ea6962", /* bright red     */
+	"#a9b665", /* bright green   */
+	"#d8a657", /* bright yellow  */
+	"#7daea3", /* bright blue    */
+	"#d3869b", /* bright magenta */
+	"#89b482", /* bright cyan    */
+	"#d4be98", /* bright white   */
 
 	[255] = 0,
 
-	/* more colors can be added after 255 to use with DefaultXX */
-	"#cccccc",
-	"#555555",
-	"gray90", /* default foreground colour */
-	"gray12",  /* default background colour */
+	/* special colors */
+	"#d4be98", /* 256 cursor */
+	"#1d2021", /* 257 reverse cursor */
+	"#d4be98", /* 258 foreground */
+	"#292828", /* 259 background */
 };
-
 
 /*
  * Default colors (colorname index)
@@ -183,7 +183,7 @@ static unsigned int defaultrcs = 257;
  * 7: blinking st cursor
  * 8: steady st cursor
  */
-static unsigned int cursorstyle = 2;
+static unsigned int cursorstyle = 1;
 static Rune stcursor = 0x2603; /* snowman ("☃") */
 
 /*
